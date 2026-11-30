@@ -171,8 +171,6 @@ func (m model) renderAbout() string {
 	b.WriteString(accentStyle.Render("programming languages"))
 	b.WriteString("\n")
 	b.WriteString(bodyStyle.Render("  " + strings.Join(languages, " · ")))
-	b.WriteString("\n\n")
-	b.WriteString(mutedStyle.Render(m.wrap(note)))
 	return b.String()
 }
 
@@ -217,8 +215,6 @@ func (m model) renderWork() string {
 func (m model) renderContact() string {
 	var b strings.Builder
 	b.WriteString(headingStyle.Render("── elsewhere ──"))
-	b.WriteString("\n\n")
-	b.WriteString(bodyStyle.Render(m.wrap(note)))
 	b.WriteString("\n\n")
 	b.WriteString(accentStyle.Render("GitHub   "))
 	b.WriteString(hyperlink(githubURL))
