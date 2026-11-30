@@ -1,18 +1,21 @@
 package main
 
 const (
-	siteURL   = "https://g0ofycat.github.io"
+	siteURL   = "https://g0ofycat.github.io/me"
 	githubURL = "https://github.com/g0ofycat"
 )
 
 const bio = `I do some programming for fun, but I mainly do work in biotechnology; usually consisting of research about how biological systems can be (roughly) translated into computer algorithms. Current project I'm working on consists of mapping multiple systems of (usually) the primate brain to custom reinforcement learning techniques to eventually create an LLM architecture similar to the Transformer. Research paper still in the works :-)`
 
-const note = `This (obviously) isn't all of my work, but the ones that took me the most time and effort.`
+const homeabout = `machine learning research engineer @ private company.`
+
+const note = `Find all of my work on my github profile.`
 
 var fields = []string{
 	"system architecture & design",
 	"machine learning",
 	"systems programming",
+	"mathematics",
 }
 
 var languages = []string{"python", "luau", "ts", "c", "c++", "x86-64"}

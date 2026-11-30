@@ -149,7 +149,7 @@ func (m model) renderHome() string {
 	b.WriteString("\n")
 	b.WriteString(headingStyle.Render("recreational programmer & stem major"))
 	b.WriteString("\n\n")
-	b.WriteString(bodyStyle.Render(m.wrap(bio)))
+	b.WriteString(bodyStyle.Render(m.wrap(homeabout)))
 	b.WriteString("\n\n")
 	b.WriteString(mutedStyle.Render("connected as " + m.user + "  ·  " + siteURL))
 	return b.String()
@@ -216,13 +216,9 @@ func (m model) renderContact() string {
 	var b strings.Builder
 	b.WriteString(headingStyle.Render("── elsewhere ──"))
 	b.WriteString("\n\n")
-	b.WriteString(accentStyle.Render("GitHub   "))
-	b.WriteString(hyperlink(githubURL))
-	b.WriteString("\n")
-	b.WriteString(accentStyle.Render("Website  "))
-	b.WriteString(hyperlink(siteURL))
+	b.WriteString(accentStyle.Render("E-mail: andhedonia@tutamail.com"))
 	b.WriteString("\n\n")
-	b.WriteString(mutedStyle.Render("find all my projects on the GitHub profile above"))
+	b.WriteString(mutedStyle.Render("I do not have any social media, only message me through mail."))
 	return b.String()
 }
 
