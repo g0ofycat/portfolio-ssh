@@ -43,6 +43,10 @@ func main() {
 			teawish.Middleware(teaHandler),
 			activeterm.Middleware(),
 			logging.StructuredMiddleware(),
+			// Middlewares run last-to-first, so this is the first check a
+			// session hits. Every visitor arrives from the Serveo tunnel as
+			// 127.0.0.1, so this is a shared budget rather than a per-visitor
+			// limit; keep it generous enough for normal browsing.
 			ratelimiter.Middleware(ratelimiter.NewRateLimiter(rate.Limit(5), 20, 16)),
 		),
 	)
@@ -81,6 +85,8 @@ func teaHandler(sess ssh.Session) (tea.Model, []tea.ProgramOption) {
 	return newModel(pty.Window.Width, pty.Window.Height, sanitizeUser(sess.User())), nil
 }
 
+// sanitizeUser strips control characters so a client-supplied SSH username
+// cannot inject escape sequences into the rendered TUI, and caps its length.
 func sanitizeUser(user string) string {
 	clean := strings.Map(func(r rune) rune {
 		if r < 0x20 || r == 0x7f || r > 0x7e {
