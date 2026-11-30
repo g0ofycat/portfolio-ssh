@@ -1,6 +1,6 @@
 BINARY := portfolio-ssh
 
-.PHONY: build run fmt test clean docker
+.PHONY: build run fmt test clean docker fingerprint
 
 build:
 	go build -trimpath -o $(BINARY) .
@@ -19,3 +19,6 @@ clean:
 
 docker:
 	docker compose up --build
+
+fingerprint:
+	ssh-keygen -lf $${HOST_KEY_PATH:-host_key}

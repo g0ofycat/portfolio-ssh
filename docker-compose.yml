@@ -2,10 +2,25 @@ services:
   portfolio:
     build: .
     restart: unless-stopped
+    user: "65532:65532"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+    mem_limit: 128m
+    cpus: 0.5
     ports:
-      - "22:22"
+      - "2222:2222"
     volumes:
       - host_keys:/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
 
 volumes:
   host_keys:
