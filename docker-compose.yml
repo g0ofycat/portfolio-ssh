@@ -1,0 +1,11 @@
+services:
+  portfolio:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "22:22"
+    volumes:
+      - host_keys:/data
+
+volumes:
+  host_keys:

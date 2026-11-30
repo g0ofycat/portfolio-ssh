@@ -1,0 +1,25 @@
+[Unit]
+Description=portfolio-ssh - an SSH portfolio
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=portfolio
+Group=portfolio
+WorkingDirectory=/var/lib/portfolio-ssh
+Environment=HOST=0.0.0.0
+Environment=PORT=22
+Environment=HOST_KEY_PATH=/var/lib/portfolio-ssh/host_key
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+ExecStart=/usr/local/bin/portfolio-ssh
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/portfolio-ssh
+
+[Install]
+WantedBy=multi-user.target
